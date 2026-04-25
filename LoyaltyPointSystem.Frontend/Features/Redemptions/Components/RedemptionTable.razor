@@ -1,0 +1,112 @@
+@using LoyaltyPointSystem.Frontend.Features.Redemptions.Models
+
+<div class="relative overflow-hidden rounded-[32px] border border-sky-100/50 bg-white/40 backdrop-blur-xl shadow-2xl">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-sky-100/50 bg-sky-50/30">
+                    <th class="px-6 py-5 text-[0.65rem] font-black text-sky-800 uppercase tracking-[0.2em]">Transaction ID</th>
+                    <th class="px-6 py-5 text-[0.65rem] font-black text-sky-800 uppercase tracking-[0.2em]">User</th>
+                    <th class="px-6 py-5 text-[0.65rem] font-black text-sky-800 uppercase tracking-[0.2em]">Reward Type</th>
+                    <th class="px-6 py-5 text-[0.65rem] font-black text-sky-800 uppercase tracking-[0.2em]">Points</th>
+                    <th class="px-6 py-5 text-[0.65rem] font-black text-sky-800 uppercase tracking-[0.2em]">Status</th>
+                    <th class="px-6 py-5 text-[0.65rem] font-black text-sky-800 uppercase tracking-[0.2em]">Created</th>
+                    <th class="px-6 py-5 text-[0.65rem] font-black text-sky-800 uppercase tracking-[0.2em] text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-sky-100/30">
+                @if (IsLoading)
+                {
+                    @for (int i = 0; i < 5; i++)
+                    {
+                        <tr class="animate-pulse">
+                            @for (int j = 0; j < 7; j++)
+                            {
+                                <td class="px-6 py-4">
+                                    <div class="h-4 bg-sky-100/50 rounded-full w-full"></div>
+                                </td>
+                            }
+                        </tr>
+                    }
+                }
+                else if (Redemptions.Length == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="px-6 py-20 text-center">
+                            <div class="flex flex-col items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-50 flex items-center justify-center text-sky-200">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0a2 2 0 01-2 2H6a2 2 0 01-2-2m16 0l-8 8-8-8" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-medium text-sky-400">No redemptions found.</span>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var r in Redemptions)
+                    {
+                        <tr class="group hover:bg-sky-50/40 transition-colors duration-200">
+                            <td class="px-6 py-4">
+                                <span class="text-xs font-mono font-bold text-sky-900 bg-sky-100/50 px-2 py-1 rounded-lg">
+                                    @r.Id.ToString()[..8].ToUpper()
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-bold text-sky-900">@r.ExternalUserId</span>
+                                    <span class="text-[0.65rem] font-medium text-sky-500/70">External ID</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.65rem] font-black uppercase tracking-wider
+                                    @(r.RewardType == "Digital" ? "bg-purple-100 text-purple-700" : "bg-blue-100 text-blue-700")">
+                                    @r.RewardType
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-black text-sky-900">
+                                @r.PointsSpent.ToString("N0")
+                            </td>
+                            <td class="px-6 py-4">
+                                @{
+                                    var (bg, text, dot) = r.Status.ToLower() switch
+                                    {
+                                        "approved" => ("bg-emerald-100/50", "text-emerald-700", "bg-emerald-500"),
+                                        "pending" => ("bg-amber-100/50", "text-amber-700", "bg-amber-500"),
+                                        "rejected" => ("bg-rose-100/50", "text-rose-700", "bg-rose-500"),
+                                        _ => ("bg-slate-100/50", "text-slate-700", "bg-slate-500")
+                                    };
+                                }
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg @bg @text text-[0.65rem] font-black uppercase tracking-widest">
+                                    <span class="w-1.5 h-1.5 rounded-full @dot"></span>
+                                    @r.Status
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-xs font-medium text-sky-600/70">
+                                @r.CreatedAt.ToString("MMM dd, yyyy")
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="/redemptions/@r.Id" 
+                                       class="p-2 rounded-xl bg-white border border-sky-100 text-sky-500 hover:bg-sky-500 hover:text-white transition-all duration-200 shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    [Parameter] public RedemptionDto[] Redemptions { get; set; } = [];
+    [Parameter] public bool IsLoading { get; set; }
+}

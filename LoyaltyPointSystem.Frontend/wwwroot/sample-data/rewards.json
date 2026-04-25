@@ -1,0 +1,44 @@
+[
+  {
+    "id": "5bcfaeaf-d3a0-465f-b687-72ceb2974389",
+    "itemId": "RWD-001",
+    "itemName": "AirPods Pro",
+    "itemCategory": "Electronics",
+    "rewardType": "Physical",
+    "stockCount": 25,
+    "pointCost": 1500,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "deletedAt": null,
+    "isActive": true,
+    "description": "Apple AirPods Pro with MagSafe Charging Case"
+  },
+  {
+    "id": "5bcfaeaf-d3a0-465f-b687-72ceb2974389",
+    "itemId": "RWD-002",
+    "itemName": "Amazon Gift Card - $50",
+    "itemCategory": "Gift Cards",
+    "rewardType": "Digital",
+    "stockCount": 100,
+    "pointCost": 500,
+    "createdAt": "2026-01-02T00:00:00Z",
+    "updatedAt": "2026-01-02T00:00:00Z",
+    "deletedAt": null,
+    "isActive": true,
+    "description": "$50 Amazon Digital Gift Card"
+  },
+  {
+    "id": "5bcfaeaf-d3a0-465f-b687-72ceb2974389",
+    "itemId": "RWD-003",
+    "itemName": "Nintendo Switch",
+    "itemCategory": "Electronics",
+    "rewardType": "Physical",
+    "stockCount": 0,
+    "pointCost": 5000,
+    "createdAt": "2026-01-03T00:00:00Z",
+    "updatedAt": "2026-01-03T00:00:00Z",
+    "deletedAt": null,
+    "isActive": false,
+    "description": "Nintendo Switch Console - Neon Red/Neon Blue Joy-Con"
+  }
+]

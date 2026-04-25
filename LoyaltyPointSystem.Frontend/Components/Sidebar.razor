@@ -1,0 +1,161 @@
+<div class="[backdrop-filter:blur(32px)_saturate(180%)]
+            bg-white/[0.55]
+            h-full w-62 flex flex-col pt-5 pb-4 flex-shrink-0
+            border-r border-r-sky-200/60
+            shadow-[inset_-1px_0_0_rgba(255,255,255,0.70),4px_0_24px_rgba(14,165,233,0.08)]"
+     style="width: 248px;">
+    <!-- Brand Logo -->
+    <div class="px-5 mb-7 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0
+                    animate-[logo-glow_3s_ease-in-out_infinite]"
+             style="background: linear-gradient(135deg, #0ea5e9, #38bdf8); border: 1px solid rgba(56,189,248,0.50);">
+            R
+        </div>
+        <span class="font-outfit font-bold text-lg tracking-tight text-sky-900">
+            Royalty<span style="background: linear-gradient(90deg, #0ea5e9, #0369a1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Engine</span>
+        </span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 space-y-1">
+        <!-- Overview -->
+        <NavLink href="/" Match="NavLinkMatch.All"
+                 class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium
+                        text-sky-700/80 border border-transparent no-underline relative
+                        transition-all duration-200
+                        hover:bg-sky-100/70 hover:text-sky-800 hover:border-sky-200/60
+                        [&.active]:bg-white/70 [&.active]:text-sky-900 [&.active]:border-sky-200/80
+                        [&.active]:shadow-[0_2px_12px_rgba(14,165,233,0.15),inset_0_1px_0_rgba(255,255,255,0.90)]"
+                 ActiveClass="active">
+            <span class="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-[0_3px_3px_0]
+                         bg-gradient-to-b from-sky-400 to-sky-600
+                         shadow-[0_0_8px_rgba(14,165,233,0.70)]
+                         opacity-0 group-[.active]:opacity-100 transition-opacity duration-200"></span>
+            <svg class="flex-shrink-0 text-sky-500" style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                      d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            Overview
+        </NavLink>
+
+        <!-- Rule Engine -->
+        <NavLink href="/rules"
+                 class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium
+                        text-sky-700/80 border border-transparent no-underline relative
+                        transition-all duration-200
+                        hover:bg-sky-100/70 hover:text-sky-800 hover:border-sky-200/60
+                        [&.active]:bg-white/70 [&.active]:text-sky-900 [&.active]:border-sky-200/80
+                        [&.active]:shadow-[0_2px_12px_rgba(14,165,233,0.15),inset_0_1px_0_rgba(255,255,255,0.90)]"
+                 ActiveClass="active">
+            <span class="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-[0_3px_3px_0]
+                         bg-gradient-to-b from-sky-400 to-sky-600
+                         shadow-[0_0_8px_rgba(14,165,233,0.70)]
+                         opacity-0 group-[.active]:opacity-100 transition-opacity duration-200"></span>
+            <svg class="flex-shrink-0 text-sky-500" style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                      d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Rule Engine
+        </NavLink>
+
+        <!-- Rewards -->
+        <NavLink href="/rewards"
+                 class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium
+                        text-sky-700/80 border border-transparent no-underline relative
+                        transition-all duration-200
+                        hover:bg-sky-100/70 hover:text-sky-800 hover:border-sky-200/60
+                        [&.active]:bg-white/70 [&.active]:text-sky-900 [&.active]:border-sky-200/80
+                        [&.active]:shadow-[0_2px_12px_rgba(14,165,233,0.15),inset_0_1px_0_rgba(255,255,255,0.90)]"
+                 ActiveClass="active">
+            <span class="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-[0_3px_3px_0]
+                         bg-gradient-to-b from-sky-400 to-sky-600
+                         shadow-[0_0_8px_rgba(14,165,233,0.70)]
+                         opacity-0 group-[.active]:opacity-100 transition-opacity duration-200"></span>
+            <svg class="flex-shrink-0 text-sky-500" style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                      d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+            Rewards
+        </NavLink>
+
+        <!-- Systems -->
+        <NavLink href="/systems"
+                 class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium
+                        text-sky-700/80 border border-transparent no-underline relative
+                        transition-all duration-200
+                        hover:bg-sky-100/70 hover:text-sky-800 hover:border-sky-200/60
+                        [&.active]:bg-white/70 [&.active]:text-sky-900 [&.active]:border-sky-200/80
+                        [&.active]:shadow-[0_2px_12px_rgba(14,165,233,0.15),inset_0_1px_0_rgba(255,255,255,0.90)]"
+                 ActiveClass="active">
+            <span class="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-[0_3px_3px_0]
+                         bg-gradient-to-b from-sky-400 to-sky-600
+                         shadow-[0_0_8px_rgba(14,165,233,0.70)]
+                         opacity-0 group-[.active]:opacity-100 transition-opacity duration-200"></span>
+            <svg class="flex-shrink-0 text-sky-500" style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                      d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Systems
+        </NavLink>
+
+        <!-- Accounts -->
+        <NavLink href="/accounts"
+                 class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium
+                        text-sky-700/80 border border-transparent no-underline relative
+                        transition-all duration-200
+                        hover:bg-sky-100/70 hover:text-sky-800 hover:border-sky-200/60
+                        [&.active]:bg-white/70 [&.active]:text-sky-900 [&.active]:border-sky-200/80
+                        [&.active]:shadow-[0_2px_12px_rgba(14,165,233,0.15),inset_0_1px_0_rgba(255,255,255,0.90)]"
+                 ActiveClass="active">
+            <span class="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-[0_3px_3px_0]
+                         bg-gradient-to-b from-sky-400 to-sky-600
+                         shadow-[0_0_8px_rgba(14,165,233,0.70)]
+                         opacity-0 group-[.active]:opacity-100 transition-opacity duration-200"></span>
+            <svg class="flex-shrink-0 text-sky-500" style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                      d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            Accounts
+        </NavLink>
+
+        <!-- Redemptions -->
+        <NavLink href="/redemptions"
+                 class="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium
+                        text-sky-700/80 border border-transparent no-underline relative
+                        transition-all duration-200
+                        hover:bg-sky-100/70 hover:text-sky-800 hover:border-sky-200/60
+                        [&.active]:bg-white/70 [&.active]:text-sky-900 [&.active]:border-sky-200/80
+                        [&.active]:shadow-[0_2px_12px_rgba(14,165,233,0.15),inset_0_1px_0_rgba(255,255,255,0.90)]"
+                 ActiveClass="active">
+            <span class="absolute left-0 top-[20%] bottom-[20%] w-[3px] rounded-[0_3px_3px_0]
+                         bg-gradient-to-b from-sky-400 to-sky-600
+                         shadow-[0_0_8px_rgba(14,165,233,0.70)]
+                         opacity-0 group-[.active]:opacity-100 transition-opacity duration-200"></span>
+            <svg class="flex-shrink-0 text-sky-500" style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                      d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+            Redemptions
+        </NavLink>
+    </nav>
+
+    <!-- Divider -->
+    <div class="mx-4 mb-4 border-t border-sky-200/50"></div>
+
+    <!-- User mini card -->
+    <div class="mx-3 px-3 py-2.5 rounded-xl flex items-center gap-3 cursor-pointer transition-all
+                bg-white/40 border border-sky-200/60
+                hover:bg-white/60 hover:border-sky-300/60">
+        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0ea5e9&color=ffffff&bold=true"
+             alt="User"
+             class="w-8 h-8 rounded-full flex-shrink-0 border-2 border-sky-300/60" />
+        <div class="min-w-0">
+            <p class="text-xs font-semibold truncate text-sky-900">Admin User</p>
+            <p class="text-xs truncate text-sky-500/80">System Admin</p>
+        </div>
+    </div>
+</div>
+
+@code {
+}

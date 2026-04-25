@@ -1,0 +1,156 @@
+@page "/rules/{SystemId:guid}/{Id:guid}"
+@using LoyaltyPointSystem.Frontend.Features.Rules.Models
+@using LoyaltyPointSystem.Frontend.Services
+@using LoyaltyPointSystem.Frontend.Services.ApiClients
+@inject HttpClient Http
+
+<PageTitle>Rule Details — Royalty Engine</PageTitle>
+
+<div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div class="space-y-1">
+        <div class="flex items-center gap-3">
+            <a href="/rules"
+               class="p-2 bg-white/50 border border-sky-200/60 rounded-xl text-sky-500 hover:bg-sky-50 hover:text-sky-700 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+            </a>
+            <h1 class="text-4xl font-black font-outfit tracking-tight
+                bg-gradient-to-br from-sky-700 via-sky-500 to-cyan-400 bg-clip-text text-transparent">
+                Rule Details
+            </h1>
+        </div>
+        <p class="text-sm font-medium text-sky-600/60 ml-12">
+            Detailed configurations for calculation engines mapping to DB models.
+        </p>
+    </div>
+</div>
+
+@if (_isLoading)
+{
+    <div class="animate-pulse space-y-6">
+        <div class="h-[200px] bg-sky-200/40 rounded-3xl"></div>
+    </div>
+}
+else if (_rule == null)
+{
+    <div class="text-center py-24">
+        <p class="font-semibold text-sm text-sky-600/80">Rule not found.</p>
+    </div>
+}
+else
+{
+    <GlassCard Class="p-8">
+        <ChildContent>
+            <div class="w-full flex-col md:flex-row gap-8 flex">
+                <div class="md:w-1/3 flex flex-col space-y-4">
+                    <div
+                        class="w-full aspect-square rounded-[24px] bg-[linear-gradient(135deg,rgba(56,189,248,0.15)_0%,rgba(14,165,233,0.10)_100%)] border border-sky-200/50 flex flex-col items-center justify-center relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.40)_0%,transparent_60%)] pointer-events-none">
+                        </div>
+                        <svg class="w-20 h-20 text-sky-400/35 group-hover:scale-110 transition-transform duration-500"
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                  d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                        <div class="mt-6 text-sky-600/60 font-bold tracking-widest text-xs uppercase">Calculation
+                            Engine
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-2/3 flex flex-col space-y-6 flex-1 justify-center">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <span
+                                class="px-3 py-1 bg-sky-100/80 text-sky-700 text-[0.65rem] uppercase font-bold tracking-widest rounded-lg border border-sky-200/50">
+                                @_rule.SystemId
+                            </span>
+                            @if (_rule.IsActive)
+                            {
+                                <span
+                                    class="px-3 py-1 bg-emerald-100/70 text-emerald-700 text-[0.65rem] uppercase font-bold tracking-widest rounded-lg border border-emerald-200/50">
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span
+                                    class="px-3 py-1 bg-slate-100/70 text-slate-500 text-[0.65rem] uppercase font-bold tracking-widest rounded-lg border border-slate-200/50">
+                                    Inactive
+                                </span>
+                            }
+                        </div>
+                        <h2 class="text-3xl font-black text-sky-900 tracking-tight leading-tight">Event
+                            Key: @_rule.EventKey</h2>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-white/40 border border-sky-100 rounded-2xl">
+                            <p class="text-[0.65rem] font-bold text-sky-500 uppercase tracking-widest mb-1">Calc
+                                Type</p>
+                            <p class="text-xl font-black text-sky-900">@_rule.CalcType</p>
+                        </div>
+                        <div class="p-4 bg-white/40 border border-sky-100 rounded-2xl">
+                            <p class="text-[0.65rem] font-bold text-sky-500 uppercase tracking-widest mb-1">Rule
+                                Value</p>
+                            <p class="text-xl font-black text-amber-500">
+                                @_rule.RuleValue
+                                @if (_rule.CalcType == "Percentage" || _rule.CalcType == "Multiplier")
+                                {
+                                    <span class="text-sm font-bold text-sky-400">×</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-6 border-t border-sky-100/50">
+                        <div class="flex justify-between items-center text-xs text-sky-600/60 font-medium">
+                            <span>Expires At:</span>
+                            <span class="text-sky-800 font-bold">@(_rule.ExpiresAt?.ToString("MMM dd, yyyy HH:mm") ??
+                                "Never")</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-sky-600/60 font-medium">
+                            <span>Created At:</span>
+                            <span class="text-sky-800 font-bold">@_rule.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-sky-600/60 font-medium">
+                            <span>Last Updated:</span>
+                            <span class="text-sky-800 font-bold">@_rule.UpdatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ChildContent>
+    </GlassCard>
+}
+
+
+@code {
+    [Parameter] public Guid SystemId { get; set; }
+    [Parameter] public Guid Id { get; set; }
+
+    [Inject] public required IApiClient ApiClient { get; set; }
+    [Inject] public ToastService Toast { get; set; }
+
+    private bool _isLoading = true;
+    private RuleDetailsModel? _rule;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _isLoading = true;
+
+        var response = await ApiClient.GetRuleDetailsAsync(SystemId, Id);
+
+        if (!response.IsSuccess)
+        {
+            Toast.ShowError("Error", response.Message);
+            return;
+        }
+
+        _rule = response.Data;
+        _isLoading = false;
+    }
+}

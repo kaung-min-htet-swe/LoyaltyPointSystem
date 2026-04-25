@@ -1,0 +1,29 @@
+[
+  {
+    "Id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "Name": "Point System",
+    "SystemCode": "PSYS-001",
+    "Description": "General point collection system.",
+    "IsActive": true,
+    "CreatedAt": "2026-01-01T00:00:00Z",
+    "UpdatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "Id": "2a3b4c5d-6e7f-8a9b-0c1d-2e3f4a5b6c7d",
+    "Name": "Loyalty Tier System",
+    "SystemCode": "LTS-002",
+    "Description": "System for managing user loyalty tiers.",
+    "IsActive": true,
+    "CreatedAt": "2026-02-15T10:30:00Z",
+    "UpdatedAt": "2026-02-15T10:30:00Z"
+  },
+  {
+    "Id": "3a4b5c6d-7e8f-9a0b-1c2d-3e4f5a6b7c8d",
+    "Name": "Referral System",
+    "SystemCode": "RS-003",
+    "Description": "Incentivizes users to refer others.",
+    "IsActive": false,
+    "CreatedAt": "2026-03-20T14:45:00Z",
+    "UpdatedAt": "2026-03-20T14:45:00Z"
+  }
+]

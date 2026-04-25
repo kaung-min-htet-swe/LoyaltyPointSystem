@@ -1,0 +1,90 @@
+@using LoyaltyPointSystem.Frontend.Features.Systems.Models
+@namespace LoyaltyPointSystem.Frontend.Features.Systems.Components
+
+<GlassCard Class="overflow-hidden" ContentClass="p-0">
+    <ChildContent>
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+                <thead>
+                <tr class="bg-sky-100/50 border-b border-sky-200/60">
+                    <th class="px-5 py-3 text-left text-[0.7rem] font-bold text-sky-600/80 uppercase tracking-[0.08em] whitespace-nowrap">
+                        Name
+                    </th>
+                    <th class="px-5 py-3 text-left text-[0.7rem] font-bold text-sky-600/80 uppercase tracking-[0.08em] whitespace-nowrap">
+                        System Code
+                    </th>
+                    <th class="px-5 py-3 text-left text-[0.7rem] font-bold text-sky-600/80 uppercase tracking-[0.08em] whitespace-nowrap">
+                        Status
+                    </th>
+                    <th class="px-5 py-3 text-left text-[0.7rem] font-bold text-sky-600/80 uppercase tracking-[0.08em] whitespace-nowrap">
+                        Date
+                    </th>
+                    <th class="px-5 py-3 text-right text-[0.7rem] font-bold text-sky-600/80 uppercase tracking-[0.08em] whitespace-nowrap">
+                        Actions
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @if (IsLoading)
+                {
+                    @for (int i = 0; i < 5; i++)
+                    {
+                        <tr class="border-b border-sky-100/70">
+                            <td class="px-5 py-3 align-middle">
+                                <div class="bg-sky-200/40 rounded h-4 w-1/3 mb-1.5 animate-[skeleton-pulse_1.6s_ease-in-out_infinite]"></div>
+                                <div class="bg-sky-200/40 rounded h-3 w-2/3 animate-[skeleton-pulse_1.6s_ease-in-out_infinite]"></div>
+                            </td>
+                            <td class="px-5 py-3 align-middle">
+                                <div class="bg-sky-200/40 rounded-lg h-5 w-20 animate-[skeleton-pulse_1.6s_ease-in-out_infinite]"></div>
+                            </td>
+                            <td class="px-5 py-3 align-middle">
+                                <div class="bg-sky-200/40 rounded-full h-5 w-16 animate-[skeleton-pulse_1.6s_ease-in-out_infinite]"></div>
+                            </td>
+                            <td class="px-5 py-3 align-middle">
+                                <div class="bg-sky-200/40 rounded h-4 w-24 animate-[skeleton-pulse_1.6s_ease-in-out_infinite]"></div>
+                            </td>
+                            <td class="px-5 py-3 align-middle">
+                                <div class="flex justify-end gap-2">
+                                    <div class="bg-sky-200/40 rounded-lg h-7 w-7 animate-[skeleton-pulse_1.6s_ease-in-out_infinite]"></div>
+                                    <div class="bg-sky-200/40 rounded-lg h-7 w-7 animate-[skeleton-pulse_1.6s_ease-in-out_infinite]"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else if (Systems == null || !Systems.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="px-5 py-16 text-center align-middle">
+                            <div class="flex flex-col items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center
+                                                bg-sky-100/70 border border-sky-200/60">
+                                    <svg class="w-5 h-5 text-sky-400/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-medium text-sky-600/80">No systems found.</p>
+                                <p class="text-xs text-sky-500/55">Try adjusting your search filters.</p>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var system in Systems)
+                    {
+                        <SystemRow System="system" OnEdit="OnEdit" OnDelete="OnDelete" />
+                    }
+                }
+                </tbody>
+            </table>
+        </div>
+    </ChildContent>
+</GlassCard>
+
+@code {
+    [Parameter] public IEnumerable<Features.Systems.Models.SystemDto>? Systems { get; set; }
+    [Parameter] public bool IsLoading { get; set; }
+    [Parameter] public EventCallback<Features.Systems.Models.SystemDto> OnEdit { get; set; }
+    [Parameter] public EventCallback<Features.Systems.Models.SystemDto> OnDelete { get; set; }
+}

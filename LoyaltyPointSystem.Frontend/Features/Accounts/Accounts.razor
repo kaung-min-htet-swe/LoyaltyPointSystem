@@ -1,0 +1,307 @@
+@page "/accounts"
+@using LoyaltyPointSystem.Frontend.Features.Accounts.Components
+@using LoyaltyPointSystem.Frontend.Features.Accounts.Models
+@using LoyaltyPointSystem.Frontend.Features.Systems.Models
+@using LoyaltyPointSystem.Frontend.Services.ApiClients
+@using LoyaltyPointSystem.Frontend.Services
+@inherits UriStateComponentBase
+
+<PageTitle>Accounts — Royalty Engine</PageTitle>
+
+<div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div class="space-y-1">
+        <h1 class="text-4xl font-black font-outfit tracking-tight
+            bg-gradient-to-br from-sky-700 via-sky-500 to-cyan-400 bg-clip-text text-transparent">
+            Accounts
+        </h1>
+        <p class="text-sm font-medium text-sky-600/60 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            Manage external user accounts and their loyalty performance.
+        </p>
+    </div>
+    <button id="create-account-btn" @onclick="OpenCreateModal" disabled="@string.IsNullOrEmpty(FilterSystemId)" 
+        class="group inline-flex items-center gap-2.5 px-6 py-3
+        bg-gradient-to-br from-sky-500/90 to-sky-700/95
+        border border-sky-400/50 [border-top-color:rgba(255,255,255,0.40)]
+        text-white font-bold text-sm rounded-2xl cursor-pointer relative overflow-hidden
+        shadow-[0_8px_25px_-5px_rgba(14,165,233,0.5),inset_0_1px_0_rgba(255,255,255,0.3)]
+        transition-all duration-300
+        hover:shadow-[0_12px_30px_-5px_rgba(14,165,233,0.6),inset_0_1px_0_rgba(255,255,255,0.4)]
+        hover:-translate-y-1 hover:brightness-110
+        active:translate-y-0 active:shadow-[0_4px_15px_rgba(14,165,233,0.4)]
+        disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent 
+        -translate-x-full group-hover:animate-[shimmer-sweep_2s_infinite]"></div>
+        <svg class="w-5 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+        </svg>
+        <span class="relative">Register Account</span>
+    </button>
+</div>
+
+<FilterBar
+    @bind-SearchTerm="SearchTerm"
+    OnSearchInvoked="HandleSearchTermChanged"
+    Placeholder="Search External User ID..."
+>
+    <AdditionalFilters>
+        <div class="flex items-center gap-3">
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-widest whitespace-nowrap">System:</span>
+            <select @bind="_filterSystemId" @bind:after="OnSystemChanged" class="appearance-none bg-white/60 border border-sky-200/70
+                text-sky-800 rounded-xl outline-none cursor-pointer text-sm px-4 py-2 pr-10 min-w-[160px]
+                transition-all duration-200
+                focus:bg-white/80 focus:border-sky-400/70 focus:shadow-[0_0_0_4px_rgba(14,165,233,0.1)]
+                bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%222.5%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M19%209l-7%207-7-7%22%2F%3E%3C%2Fsvg%3E')]
+                bg-no-repeat bg-[right_0.75rem_center] bg-[length:1.1rem]">
+                <option value="" class="bg-sky-50 text-sky-400">Select System...</option>
+                @foreach (var s in _availableSystems)
+                {
+                    <option value="@s.Id" class="bg-sky-50 text-sky-900">@s.Name</option>
+                }
+            </select>
+        </div>
+
+        <select @bind="_filterStatus" @bind:after="OnStatusChanged" class="appearance-none bg-white/60 border border-sky-200/70
+            text-sky-800 rounded-xl outline-none cursor-pointer text-sm px-4 py-2 pr-10
+            transition-all duration-200
+            focus:bg-white/80 focus:border-sky-400/70 focus:shadow-[0_0_0_4px_rgba(14,165,233,0.1)]
+            bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%222.5%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M19%209l-7%207-7-7%22%2F%3E%3C%2Fsvg%3E')]
+            bg-no-repeat bg-[right_0.75rem_center] bg-[length:1.1rem]">
+            <option value="" class="bg-sky-50 text-sky-900">All Statuses</option>
+            <option value="Active" class="bg-sky-50 text-sky-900">Active</option>
+            <option value="Inactive" class="bg-sky-50 text-sky-900">Inactive</option>
+        </select>
+    </AdditionalFilters>
+</FilterBar>
+
+@if (string.IsNullOrEmpty(FilterSystemId))
+{
+    <div class="mt-12 flex flex-col items-center justify-center p-12 border-2 border-dashed border-sky-200/50 rounded-[32px] bg-white/30 backdrop-blur-md">
+        <div class="w-16 h-16 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-400 mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+        </div>
+        <h3 class="text-xl font-bold text-sky-900 mb-2">Select a System</h3>
+        <p class="text-sky-600/70 text-sm max-w-sm text-center">Accounts are scoped to specific external systems. Please select a system from the filter to view its registered accounts.</p>
+    </div>
+}
+else
+{
+    <AccountTable Accounts="_accounts" IsLoading="_isLoading" 
+        OnDelete="OpenDeleteModal" OnActivate="ActivateAccount" OnDeactivate="DeactivateAccount" />
+}
+
+<Modal @bind-IsVisible="_isDeleteModalVisible" Title="Delete Account"
+       Description="Are you sure you want to delete this account? This will permanently remove their point history." IsDestructive="true"
+       ConfirmText="Delete" OnConfirm="ConfirmDelete">
+    <ChildContent>
+        @if (_selectedAccount != null)
+        {
+            <div class="px-4 py-3 bg-rose-50/50 border border-rose-100 rounded-xl">
+                <p class="text-sm font-semibold text-rose-800">User: @_selectedAccount.ExternalUserId</p>
+                <p class="text-xs text-rose-600/70">Total Points: @_selectedAccount.TotalPoints.ToString("N0")</p>
+            </div>
+        }
+    </ChildContent>
+</Modal>
+
+<Modal @bind-IsVisible="_isCreateModalVisible" Title="Register Account"
+       Description="Manually map an external user ID to the current system."
+       ConfirmText="Register" OnConfirm="CreateAccount">
+    <ChildContent>
+        @if (_createAccount != null)
+        {
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-sky-800 mb-0.5 uppercase tracking-wider">External User ID</label>
+                    <p class="text-[0.65rem] text-sky-600/70 mb-1.5 leading-tight">Primary identifier from the external system</p>
+                    <input type="text" @bind="_createAccount.ExternalUserId"
+                           class="w-full bg-white/60 border border-sky-200/70 text-sky-900 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-sky-400 focus:shadow-[0_0_0_3px_rgba(14,165,233,0.15)] transition-all"/>
+                </div>
+                <div class="p-3 bg-sky-50/50 border border-sky-100 rounded-xl">
+                    <p class="text-[0.6rem] font-bold text-sky-400 uppercase tracking-widest mb-1">Target System</p>
+                    <p class="text-xs font-bold text-sky-900">@(_availableSystems.FirstOrDefault(s => s.Id == _createAccount.SystemId)?.Name ?? "Unknown")</p>
+                </div>
+            </div>
+        }
+    </ChildContent>
+</Modal>
+
+@if (!_isLoading && _totalItems > 0)
+{
+    <Pagination CurrentPage="@CurrentPage" PageSize="@PageSize" TotalItems="@_totalItems"
+                CurrentPageChanged="HandlePageChanged"/>
+}
+
+@code {
+    [Inject] public required IApiClient ApiClient { get; set; }
+    [Inject] public ToastService Toast { get; set; }
+
+    [Parameter]
+    [SupplyParameterFromQuery(Name = SystemId)]
+    public string? FilterSystemId { get; set; }
+
+    [Parameter]
+    [SupplyParameterFromQuery(Name = Status)]
+    public string? FilterStatus { get; set; }
+
+    private Account[] _accounts = [];
+    private SystemDto[] _availableSystems = [];
+    private bool _isLoading;
+    private int _totalItems;
+
+    private const string SystemId = "systemId";
+    private string _filterSystemId = string.Empty;
+
+    private const string Status = "status";
+    private string _filterStatus = string.Empty;
+
+    private bool _isDeleteModalVisible;
+    private bool _isCreateModalVisible;
+
+    private Account? _selectedAccount;
+    private CreateAccountModel? _createAccount;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Load systems first for the dropdown
+        var systemsResponse = await ApiClient.GetSystemsAsync(new GetSystemsModel { Page = 1, Size = 100 });
+        if (systemsResponse.IsSuccess && systemsResponse.Data != null)
+        {
+            _availableSystems = systemsResponse.Data.Data.ToArray();
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _filterSystemId = FilterSystemId ?? string.Empty;
+        _filterStatus = FilterStatus ?? string.Empty;
+        
+        if (!string.IsNullOrEmpty(_filterSystemId))
+        {
+            await LoadAccountsAsync();
+        }
+        else
+        {
+            _accounts = [];
+            _totalItems = 0;
+        }
+    }
+
+    private async Task LoadAccountsAsync()
+    {
+        if (string.IsNullOrEmpty(_filterSystemId)) return;
+
+        _isLoading = true;
+        var requestModel = new GetAccountsModel
+        {
+            Page = CurrentPage,
+            Size = PageSize,
+            SystemId = Guid.Parse(_filterSystemId),
+            SearchTerm = SearchTerm,
+            Status = FilterStatus,
+        };
+        var response = await ApiClient.GetAccountsAsync(requestModel);
+
+        if (!response.IsSuccess)
+        {
+            Toast.ShowError("Error", response.Message);
+            _isLoading = false;
+            return;
+        }
+
+        if (response.Data != null)
+        {
+            _accounts = response.Data.Data.ToArray();
+            _totalItems = response.Data.Meta.TotalCount;
+        }
+        _isLoading = false;
+    }
+
+    private void OnSystemChanged()
+    {
+        HandleQueryChanged(SystemId, _filterSystemId);
+    }
+
+    private void OnStatusChanged()
+    {
+        HandleQueryChanged(Status, _filterStatus);
+    }
+
+    private void OpenDeleteModal(Account account)
+    {
+        _selectedAccount = account;
+        _isDeleteModalVisible = true;
+    }
+
+    private void OpenCreateModal()
+    {
+        if (string.IsNullOrEmpty(_filterSystemId)) return;
+        
+        _createAccount = new CreateAccountModel { SystemId = Guid.Parse(_filterSystemId) };
+        _isCreateModalVisible = true;
+    }
+
+    private async Task ConfirmDelete()
+    {
+        if (_selectedAccount == null) return;
+
+        var response = await ApiClient.DeleteAccountAsync(Guid.Parse(_filterSystemId), _selectedAccount.Id);
+        if (!response.IsSuccess)
+        {
+            Toast.ShowError("Error", response.Message);
+            return;
+        }
+
+        Toast.ShowSuccess("Success", response.Message);
+        await LoadAccountsAsync();
+        _isDeleteModalVisible = false;
+    }
+
+    private async Task CreateAccount()
+    {
+        if (_createAccount == null) return;
+
+        if (string.IsNullOrWhiteSpace(_createAccount.ExternalUserId))
+        {
+            Toast.ShowError("Validation Error", "External User ID is required");
+            return;
+        }
+
+        var response = await ApiClient.CreateAccountAsync(_createAccount);
+        if (!response.IsSuccess)
+        {
+            Toast.ShowError("Error", response.Message);
+            return;
+        }
+
+        Toast.ShowSuccess("Success", response.Message);
+        await LoadAccountsAsync();
+        _isCreateModalVisible = false;
+    }
+
+    private async Task ActivateAccount(Account account)
+    {
+        var response = await ApiClient.ActivateAccountAsync(Guid.Parse(_filterSystemId), account.Id);
+        if (!response.IsSuccess)
+        {
+            Toast.ShowError("Error", response.Message);
+            return;
+        }
+        Toast.ShowSuccess("Success", "Account activated");
+        await LoadAccountsAsync();
+    }
+
+    private async Task DeactivateAccount(Account account)
+    {
+        var response = await ApiClient.DeactivateAccountAsync(Guid.Parse(_filterSystemId), account.Id);
+        if (!response.IsSuccess)
+        {
+            Toast.ShowError("Error", response.Message);
+            return;
+        }
+        Toast.ShowSuccess("Success", "Account deactivated");
+        await LoadAccountsAsync();
+    }
+}

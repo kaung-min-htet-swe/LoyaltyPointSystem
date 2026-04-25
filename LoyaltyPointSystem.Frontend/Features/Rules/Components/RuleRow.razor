@@ -1,0 +1,86 @@
+@using LoyaltyPointSystem.Frontend.Features.Rules.Models
+<tr class="border-b border-sky-100/70 last:border-b-0 transition-colors hover:bg-sky-50/50">
+    <td class="px-5 py-3 text-sm align-middle">
+        <p class="font-semibold text-sm text-sky-900">@Rule.SystemId</p>
+    </td>
+
+    <td class="px-5 py-3 align-middle">
+        <span
+            class="inline-flex items-center px-2.5 py-0.5 text-[0.7rem] font-semibold tracking-wide bg-sky-100/80 border border-sky-300/50 text-sky-700 rounded-lg">
+            @Rule.EventKey</span>
+    </td>
+
+    <td class="px-5 py-3 align-middle">
+        @if (Rule.IsActive)
+        {
+            <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[0.7rem] font-bold rounded-full tracking-wide bg-emerald-100/70 border border-emerald-300/50 text-emerald-700">
+                <span
+                    class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.70)] flex-shrink-0"></span>Active</span>
+        }
+        else
+        {
+            <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[0.7rem] font-bold rounded-full tracking-wide                                bg-slate-100/70 border border-slate-300/40 text-slate-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0"></span>Inactive</span>
+        }
+    </td>
+
+    <td class="px-5 py-3 align-middle">
+        <span class="text-xs font-medium text-sky-500/75">
+            @GetDate(Rule.ExpiresAt)
+        </span>
+    </td>
+
+    <td class="px-5 py-3 text-right align-middle">
+        <div class="flex justify-end gap-1.5">
+            <a href="/rules/@Rule.Id"
+                class="inline-flex items-center gap-1.5 p-1.5
+                       bg-white/70 border border-sky-200/60 text-sky-600
+                       text-xs font-medium rounded-[10px] cursor-pointer
+                       transition-all duration-200 hover:bg-white/90
+                       hover:border-sky-400/60 hover:text-sky-800" title="Details">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+            </a>
+            <button @onclick="() => OnEdit.InvokeAsync(Rule)"
+                class="inline-flex items-center gap-1.5 p-1.5
+                       bg-white/70 border border-sky-200/60 text-sky-600
+                       text-xs font-medium rounded-[10px] cursor-pointer
+                       transition-all duration-200 hover:bg-white/90
+                       hover:border-sky-400/60 hover:text-sky-800" title="Edit">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
+
+            </button>
+            <button @onclick="() => OnDelete.InvokeAsync(Rule)"
+                class="inline-flex items-center gap-1.5 p-1.5
+                           bg-rose-50/70 border border-rose-200/50
+                           text-rose-500 text-xs rounded-[10px] cursor-pointer
+                           transition-all duration-200
+                           hover:bg-rose-100/80 hover:border-rose-400/50 hover:text-rose-700" title="Delete">
+
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </button>
+        </div>
+    </td>
+</tr>
+
+@code {
+    [Parameter] public Rule? Rule { get; set; }
+
+    [Parameter] public EventCallback<Rule> OnEdit { get; set; }
+    [Parameter] public EventCallback<Rule> OnDelete { get; set; }
+
+    private string GetDate(DateTimeOffset? date)
+    {
+        return date != null ? date.Value.ToString("yyyy-MM-dd") : "N/A";
+    }
+}

@@ -1,0 +1,251 @@
+@page "/"
+
+<PageTitle>Dashboard — Royalty Engine</PageTitle>
+
+<!-- Page Header -->
+<div class="mb-6">
+    <h1 class="text-3xl font-bold font-outfit tracking-tight
+               bg-[linear-gradient(135deg,#0369a1_0%,#0ea5e9_50%,#38bdf8_100%)] bg-clip-text text-transparent">
+        Dashboard Overview
+    </h1>
+    <p class="text-sm mt-1 text-sky-600/70">Here is what's happening with your reward system today.</p>
+</div>
+
+<!-- Stat Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+    <!-- Active Users -->
+    <GlassCard Class="flex items-center gap-4">
+        <ChildContent>
+            <div class="w-[52px] h-[52px] rounded-[14px] flex items-center justify-center flex-shrink-0
+                        bg-[linear-gradient(135deg,rgba(56,189,248,0.20),rgba(14,165,233,0.35))]
+                        border border-sky-300/40
+                        shadow-[0_4px_16px_rgba(14,165,233,0.20),inset_0_1px_0_rgba(255,255,255,0.60)]">
+                <svg style="width:24px;height:24px;color:#0284c7;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                          d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-500/80">Active Users</p>
+                <h3 class="text-3xl font-bold font-outfit mt-0.5 text-sky-700">12,500</h3>
+                <p class="text-xs font-medium mt-1 text-emerald-500">↑ +12% from last month</p>
+            </div>
+        </ChildContent>
+    </GlassCard>
+
+    <!-- Total Revenue -->
+    <GlassCard Class="flex items-center gap-4">
+        <ChildContent>
+            <div class="w-[52px] h-[52px] rounded-[14px] flex items-center justify-center flex-shrink-0
+                        bg-[linear-gradient(135deg,rgba(16,185,129,0.15),rgba(5,150,105,0.28))]
+                        border border-emerald-300/40
+                        shadow-[0_4px_16px_rgba(16,185,129,0.18),inset_0_1px_0_rgba(255,255,255,0.60)]">
+                <svg style="width:24px;height:24px;color:#059669;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                          d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-500/80">Total Revenue</p>
+                <h3 class="text-3xl font-bold font-outfit mt-0.5 text-emerald-600">$125,000</h3>
+                <p class="text-xs font-medium mt-1 text-emerald-500">↑ +5.4% from last month</p>
+            </div>
+        </ChildContent>
+    </GlassCard>
+
+    <!-- Rule Engine Executions -->
+    <GlassCard Class="flex items-center gap-4">
+        <ChildContent>
+            <div class="w-[52px] h-[52px] rounded-[14px] flex items-center justify-center flex-shrink-0
+                        bg-[linear-gradient(135deg,rgba(245,158,11,0.15),rgba(217,119,6,0.28))]
+                        border border-amber-300/40
+                        shadow-[0_4px_16px_rgba(245,158,11,0.18),inset_0_1px_0_rgba(255,255,255,0.60)]">
+                <svg style="width:24px;height:24px;color:#d97706;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-500/80">Rule Executions</p>
+                <h3 class="text-3xl font-bold font-outfit mt-0.5 text-amber-600">45,210</h3>
+                <p class="text-xs font-medium mt-1 text-rose-500">↓ -2.1% from last month</p>
+            </div>
+        </ChildContent>
+    </GlassCard>
+</div>
+
+<!-- Lower Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <!-- Recent Rewards Claimed -->
+    <GlassCard>
+        <HeaderContent>
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-sm tracking-tight text-sky-900">Recent Rewards Claimed</h3>
+                <button class="text-xs font-semibold text-sky-500 transition-colors hover:text-sky-700">
+                    View All →
+                </button>
+            </div>
+        </HeaderContent>
+        <ChildContent>
+            <div class="space-y-2">
+                <!-- Row 1 -->
+                <div class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer group transition-all
+                            border border-transparent
+                            hover:bg-sky-50/60 hover:border-sky-200/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0
+                                    bg-sky-100/70 border border-sky-200/60">
+                            <svg style="width:20px;height:20px;color:#0284c7;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-sky-900">AirPods Pro</p>
+                            <p class="text-xs text-sky-500/70">Claimed by Jane Doe</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[0.7rem] font-bold rounded-full tracking-wide
+                                 bg-emerald-100/70 border border-emerald-300/50 text-emerald-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.70)] flex-shrink-0"></span>
+                        Shipped
+                    </span>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer group transition-all
+                            border border-transparent
+                            hover:bg-sky-50/60 hover:border-sky-200/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0
+                                    bg-amber-100/70 border border-amber-200/60">
+                            <svg style="width:20px;height:20px;color:#d97706;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                      d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-sky-900">Amazon Gift Card</p>
+                            <p class="text-xs text-sky-500/70">Claimed by John Smith</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center px-2.5 py-0.5 text-[0.7rem] font-semibold tracking-wide rounded-full
+                                 bg-sky-100/70 border border-sky-300/50 text-sky-700">
+                        Processing
+                    </span>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="flex items-center justify-between p-2.5 rounded-xl cursor-pointer group transition-all
+                            border border-transparent
+                            hover:bg-sky-50/60 hover:border-sky-200/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0
+                                    bg-emerald-100/70 border border-emerald-200/60">
+                            <svg style="width:20px;height:20px;color:#059669;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                                      d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-sky-900">Starbucks Voucher</p>
+                            <p class="text-xs text-sky-500/70">Claimed by Alice Wong</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[0.7rem] font-bold rounded-full tracking-wide
+                                 bg-emerald-100/70 border border-emerald-300/50 text-emerald-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.70)] flex-shrink-0"></span>
+                        Delivered
+                    </span>
+                </div>
+            </div>
+        </ChildContent>
+    </GlassCard>
+
+    <!-- Active Rules Performance Chart -->
+    <GlassCard>
+        <HeaderContent>
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-sm tracking-tight text-sky-900">Active Rules Performance</h3>
+                <span class="text-xs font-medium text-sky-500/70">This month</span>
+            </div>
+        </HeaderContent>
+        <ChildContent>
+            <div class="flex items-end gap-3 pt-3" style="height: 188px;">
+                <!-- First Buy -->
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    <div class="group w-full rounded-t-md relative origin-bottom
+                                transition-[filter,transform] duration-200
+                                border-t border-l border-t-white/60 border-l-white/40
+                                hover:brightness-[1.15] hover:scale-y-[1.02]"
+                         style="height:60%; background: linear-gradient(180deg, rgba(56,189,248,0.80) 0%, rgba(14,165,233,0.55) 100%); backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(14,165,233,0.22);">
+                        <span class="absolute -top-8 left-1/2 -translate-x-1/2
+                                     bg-white/90 border border-sky-200/60 text-sky-800
+                                     text-[0.7rem] font-bold px-2 py-0.5 rounded-[6px] whitespace-nowrap
+                                     opacity-0 pointer-events-none transition-opacity duration-200 z-10
+                                     group-hover:opacity-100">60%</span>
+                    </div>
+                    <span class="text-[0.7rem] font-semibold text-sky-600/80">First Buy</span>
+                </div>
+                <!-- Referral -->
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    <div class="group w-full rounded-t-md relative origin-bottom
+                                transition-[filter,transform] duration-200
+                                border-t border-l border-t-white/60 border-l-white/40
+                                hover:brightness-[1.15] hover:scale-y-[1.02]"
+                         style="height:85%; background: linear-gradient(180deg, rgba(52,211,153,0.80) 0%, rgba(16,185,129,0.60) 100%); backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(16,185,129,0.22);">
+                        <span class="absolute -top-8 left-1/2 -translate-x-1/2
+                                     bg-white/90 border border-sky-200/60 text-sky-800
+                                     text-[0.7rem] font-bold px-2 py-0.5 rounded-[6px] whitespace-nowrap
+                                     opacity-0 pointer-events-none transition-opacity duration-200 z-10
+                                     group-hover:opacity-100">85%</span>
+                    </div>
+                    <span class="text-[0.7rem] font-semibold text-sky-600/80">Referral</span>
+                </div>
+                <!-- Birthday -->
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    <div class="group w-full rounded-t-md relative origin-bottom
+                                transition-[filter,transform] duration-200
+                                border-t border-l border-t-white/60 border-l-white/40
+                                hover:brightness-[1.15] hover:scale-y-[1.02]"
+                         style="height:40%; background: linear-gradient(180deg, rgba(251,191,36,0.80) 0%, rgba(245,158,11,0.60) 100%); backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(245,158,11,0.22);">
+                        <span class="absolute -top-8 left-1/2 -translate-x-1/2
+                                     bg-white/90 border border-sky-200/60 text-sky-800
+                                     text-[0.7rem] font-bold px-2 py-0.5 rounded-[6px] whitespace-nowrap
+                                     opacity-0 pointer-events-none transition-opacity duration-200 z-10
+                                     group-hover:opacity-100">40%</span>
+                    </div>
+                    <span class="text-[0.7rem] font-semibold text-sky-600/80">B-day</span>
+                </div>
+                <!-- VIP -->
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    <div class="group w-full rounded-t-md relative origin-bottom
+                                transition-[filter,transform] duration-200
+                                border-t border-l border-t-white/60 border-l-white/40
+                                hover:brightness-[1.15] hover:scale-y-[1.02]"
+                         style="height:70%; background: linear-gradient(180deg, rgba(167,139,250,0.80) 0%, rgba(124,58,237,0.55) 100%); backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(124,58,237,0.18);">
+                        <span class="absolute -top-8 left-1/2 -translate-x-1/2
+                                     bg-white/90 border border-sky-200/60 text-sky-800
+                                     text-[0.7rem] font-bold px-2 py-0.5 rounded-[6px] whitespace-nowrap
+                                     opacity-0 pointer-events-none transition-opacity duration-200 z-10
+                                     group-hover:opacity-100">70%</span>
+                    </div>
+                    <span class="text-[0.7rem] font-semibold text-sky-600/80">VIP</span>
+                </div>
+                <!-- Loyalty -->
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    <div class="group w-full rounded-t-md relative origin-bottom
+                                transition-[filter,transform] duration-200
+                                border-t border-l border-t-white/60 border-l-white/40
+                                hover:brightness-[1.15] hover:scale-y-[1.02]"
+                         style="height:55%; background: linear-gradient(180deg, rgba(249,115,22,0.80) 0%, rgba(234,88,12,0.60) 100%); backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgba(249,115,22,0.18);">
+                        <span class="absolute -top-8 left-1/2 -translate-x-1/2
+                                     bg-white/90 border border-sky-200/60 text-sky-800
+                                     text-[0.7rem] font-bold px-2 py-0.5 rounded-[6px] whitespace-nowrap
+                                     opacity-0 pointer-events-none transition-opacity duration-200 z-10
+                                     group-hover:opacity-100">55%</span>
+                    </div>
+                    <span class="text-[0.7rem] font-semibold text-sky-600/80">Loyalty</span>
+                </div>
+            </div>
+        </ChildContent>
+    </GlassCard>
+</div>

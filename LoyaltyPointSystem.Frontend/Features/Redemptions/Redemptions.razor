@@ -1,0 +1,149 @@
+@page "/redemptions"
+@using LoyaltyPointSystem.Frontend.Features.Redemptions.Components
+@using LoyaltyPointSystem.Frontend.Features.Redemptions.Models
+@using LoyaltyPointSystem.Frontend.Features.Systems.Models
+@using LoyaltyPointSystem.Frontend.Services.ApiClients
+@using LoyaltyPointSystem.Frontend.Services
+@inherits UriStateComponentBase
+
+<PageTitle>Redemptions — Royalty Engine</PageTitle>
+
+<div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div class="space-y-1">
+        <h1 class="text-4xl font-black font-outfit tracking-tight
+            bg-gradient-to-br from-sky-700 via-sky-500 to-cyan-400 bg-clip-text text-transparent">
+            Redemptions
+        </h1>
+        <p class="text-sm font-medium text-sky-600/60 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            Review and manage reward redemption requests across systems.
+        </p>
+    </div>
+</div>
+
+<FilterBar
+    @bind-SearchTerm="SearchTerm"
+    OnSearchInvoked="HandleSearchTermChanged"
+    Placeholder="Search External User ID..."
+>
+    <AdditionalFilters>
+        <div class="flex items-center gap-3">
+            <span class="text-xs font-bold text-sky-800 uppercase tracking-widest whitespace-nowrap">System:</span>
+            <select @bind="_filterSystemId" @bind:after="OnSystemChanged" class="appearance-none bg-white/60 border border-sky-200/70
+                text-sky-800 rounded-xl outline-none cursor-pointer text-sm px-4 py-2 pr-10 min-w-[160px]
+                transition-all duration-200
+                focus:bg-white/80 focus:border-sky-400/70 focus:shadow-[0_0_0_4px_rgba(14,165,233,0.1)]
+                bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%222.5%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M19%209l-7%207-7-7%22%2F%3E%3C%2Fsvg%3E')]
+                bg-no-repeat bg-[right_0.75rem_center] bg-[length:1.1rem]">
+                <option value="" class="bg-sky-50 text-sky-400">All Systems</option>
+                @foreach (var s in _availableSystems)
+                {
+                    <option value="@s.Id" class="bg-sky-50 text-sky-900">@s.Name</option>
+                }
+            </select>
+        </div>
+
+        <select @bind="_filterStatus" @bind:after="OnStatusChanged" class="appearance-none bg-white/60 border border-sky-200/70
+            text-sky-800 rounded-xl outline-none cursor-pointer text-sm px-4 py-2 pr-10
+            transition-all duration-200
+            focus:bg-white/80 focus:border-sky-400/70 focus:shadow-[0_0_0_4px_rgba(14,165,233,0.1)]
+            bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%222.5%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M19%209l-7%207-7-7%22%2F%3E%3C%2Fsvg%3E')]
+            bg-no-repeat bg-[right_0.75rem_center] bg-[length:1.1rem]">
+            <option value="" class="bg-sky-50 text-sky-900">All Statuses</option>
+            <option value="Pending" class="bg-sky-50 text-sky-900">Pending</option>
+            <option value="Approved" class="bg-sky-50 text-sky-900">Approved</option>
+            <option value="Rejected" class="bg-sky-50 text-sky-900">Rejected</option>
+        </select>
+    </AdditionalFilters>
+</FilterBar>
+
+<RedemptionTable Redemptions="_redemptions" IsLoading="_isLoading"/>
+
+@if (!_isLoading && _totalItems > 0)
+{
+    <div class="mt-6">
+        <Pagination CurrentPage="@CurrentPage" PageSize="@PageSize" TotalItems="@_totalItems"
+                    CurrentPageChanged="HandlePageChanged"/>
+    </div>
+}
+
+@code {
+    [Inject] public required IApiClient ApiClient { get; set; }
+    [Inject] public ToastService Toast { get; set; }
+
+    [Parameter]
+    [SupplyParameterFromQuery(Name = SystemId)]
+    public string? FilterSystemId { get; set; }
+
+    [Parameter]
+    [SupplyParameterFromQuery(Name = Status)]
+    public string? FilterStatus { get; set; }
+
+    private RedemptionDto[] _redemptions = [];
+    private SystemDto[] _availableSystems = [];
+    private bool _isLoading;
+    private int _totalItems;
+
+    private const string SystemId = "systemId";
+    private string _filterSystemId = string.Empty;
+
+    private const string Status = "status";
+    private string _filterStatus = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var systemsResponse = await ApiClient.GetSystemsAsync(new GetSystemsModel { Page = 1, Size = 100 });
+        if (systemsResponse.IsSuccess && systemsResponse.Data != null)
+        {
+            _availableSystems = systemsResponse.Data.Data.ToArray();
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _filterSystemId = FilterSystemId ?? string.Empty;
+        _filterStatus = FilterStatus ?? string.Empty;
+
+        await LoadRedemptionsAsync();
+    }
+
+    private async Task LoadRedemptionsAsync()
+    {
+        _isLoading = true;
+        var requestModel = new GetRedemptionsModel
+        {
+            Page = CurrentPage,
+            Size = PageSize,
+            SystemId = string.IsNullOrEmpty(_filterSystemId) ? null : Guid.Parse(_filterSystemId),
+            SearchTerm = SearchTerm,
+            Status = FilterStatus,
+        };
+        var response = await ApiClient.GetRedemptionsAsync(requestModel);
+
+        if (!response.IsSuccess)
+        {
+            Toast.ShowError("Error", response.Message);
+            _isLoading = false;
+            return;
+        }
+
+        if (response.Data != null)
+        {
+            _redemptions = response.Data.Data.ToArray();
+            _totalItems = response.Data.Meta.TotalCount;
+        }
+
+        _isLoading = false;
+    }
+
+    private void OnSystemChanged()
+    {
+        HandleQueryChanged(SystemId, _filterSystemId);
+    }
+
+    private void OnStatusChanged()
+    {
+        HandleQueryChanged(Status, _filterStatus);
+    }
+
+}

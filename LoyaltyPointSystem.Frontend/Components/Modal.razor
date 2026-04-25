@@ -1,0 +1,105 @@
+<div class="@(IsVisible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none") fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-300">
+    <!-- Backdrop Blur -->
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-md transition-opacity duration-300" @onclick="CloseModal"></div>
+
+    <!-- Modal Content -->
+    <div class="@(IsVisible ? "scale-100 translate-y-0" : "scale-95 translate-y-4") relative w-full max-w-lg mx-4 bg-white/70 backdrop-blur-xl border border-sky-200/50 rounded-3xl shadow-[0_20px_60px_-15px_rgba(14,165,233,0.3)] transition-all duration-300 overflow-hidden flex flex-col max-h-[90vh]">
+        
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-sky-100/60 bg-gradient-to-br from-white/80 to-sky-50/50 flex justify-between items-center">
+            <div class="space-y-0.5">
+                <h3 class="text-xl font-bold font-outfit text-sky-900 tracking-tight">@Title</h3>
+                @if (!string.IsNullOrWhiteSpace(Description))
+                {
+                    <p class="text-xs font-medium text-sky-600/70">@Description</p>
+                }
+            </div>
+            
+            <button @onclick="CloseModal" class="p-2 rounded-xl text-sky-400 hover:bg-sky-100/50 hover:text-sky-700 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="px-6 py-5 overflow-y-auto custom-scrollbar">
+            @ChildContent
+        </div>
+
+        <!-- Footer -->
+        @if (ShowDefaultFooter)
+        {
+            <div class="px-6 py-4 border-t border-sky-100/60 bg-white/40 flex justify-end gap-3 mt-auto">
+                <button @onclick="CloseModal" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-sky-700 bg-sky-50/70 border border-sky-200/60 hover:bg-sky-100 transition-colors cursor-pointer">
+                    Cancel
+                </button>
+                @if (IsDestructive)
+                {
+                    <button @onclick="ConfirmModal" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-br from-rose-500 to-rose-600 shadow-[0_4px_15px_-3px_rgba(225,29,72,0.4)] hover:shadow-[0_6px_20px_-3px_rgba(225,29,72,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+                        @ConfirmText
+                    </button>
+                }
+                else
+                {
+                    <button @onclick="ConfirmModal" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-br from-sky-500 to-cyan-500 shadow-[0_4px_15px_-3px_rgba(14,165,233,0.4)] hover:shadow-[0_6px_20px_-3px_rgba(14,165,233,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+                        @ConfirmText
+                    </button>
+                }
+            </div>
+        }
+        else if (FooterContent != null)
+        {
+            <div class="px-6 py-4 border-t border-sky-100/60 bg-white/40 flex justify-end gap-3 mt-auto">
+                @FooterContent
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(14, 165, 233, 0.2);
+        border-radius: 10px;
+    }
+    .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+        background-color: rgba(14, 165, 233, 0.4);
+    }
+</style>
+
+@code {
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public EventCallback<bool> IsVisibleChanged { get; set; }
+    
+    [Parameter] public string Title { get; set; } = "Modal Title";
+    [Parameter] public string? Description { get; set; }
+    
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? FooterContent { get; set; }
+    
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    
+    [Parameter] public string ConfirmText { get; set; } = "Confirm";
+    [Parameter] public bool IsDestructive { get; set; }
+    [Parameter] public bool ShowDefaultFooter { get; set; } = true;
+
+    private async Task CloseModal()
+    {
+        IsVisible = false;
+        await IsVisibleChanged.InvokeAsync(IsVisible);
+        await OnClose.InvokeAsync();
+    }
+
+    private async Task ConfirmModal()
+    {
+        await OnConfirm.InvokeAsync();
+        // Option to close on confirm or leave it to the parent to close
+    }
+}

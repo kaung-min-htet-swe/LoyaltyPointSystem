@@ -1,0 +1,32 @@
+[
+  {
+    "Id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "ExternalUserId": "USER-001",
+    "SystemId": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "TotalPoints": 1500,
+    "LifetimePoints": 5000,
+    "IsActive": true,
+    "CreatedAt": "2026-01-10T08:00:00Z",
+    "UpdatedAt": "2026-04-15T12:00:00Z"
+  },
+  {
+    "Id": "2a3b4c5d-6e7f-8a9b-0c1d-2e3f4a5b6c7d",
+    "ExternalUserId": "USER-002",
+    "SystemId": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "TotalPoints": 450,
+    "LifetimePoints": 1200,
+    "IsActive": true,
+    "CreatedAt": "2026-02-05T09:30:00Z",
+    "UpdatedAt": "2026-03-20T10:00:00Z"
+  },
+  {
+    "Id": "3a4b5c6d-7e8f-9a0b-1c2d-3e4f5a6b7c8d",
+    "ExternalUserId": "USER-003",
+    "SystemId": "2a3b4c5d-6e7f-8a9b-0c1d-2e3f4a5b6c7d",
+    "TotalPoints": 0,
+    "LifetimePoints": 0,
+    "IsActive": false,
+    "CreatedAt": "2026-03-01T14:00:00Z",
+    "UpdatedAt": "2026-03-01T14:00:00Z"
+  }
+]

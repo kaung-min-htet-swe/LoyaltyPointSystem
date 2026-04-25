@@ -1,0 +1,110 @@
+<div class="flex items-center justify-between mt-5 px-0.5">
+    <div class="text-xs font-medium text-sky-500/80">
+        Showing
+        <span class="font-bold text-sky-700">@StartItemIndex</span>
+        –
+        <span class="font-bold text-sky-700">@EndItemIndex</span>
+        of
+        <span class="font-bold text-sky-700">@TotalItems</span>
+        results
+    </div>
+
+    @if (TotalPages > 1)
+    {
+        <div class="bg-white/50 [backdrop-filter:blur(16px)]
+                    border border-sky-200/60
+                    rounded-2xl p-1 shadow-[0_4px_16px_rgba(14,165,233,0.10)]
+                    flex items-center gap-1">
+            <!-- Prev -->
+            <button id="pagination-prev"
+                    @onclick="PreviousPage"
+                    disabled="@(!HasPreviousPage)"
+                    class="p-2 rounded-lg transition-all cursor-pointer
+                           disabled:opacity-30 disabled:cursor-not-allowed
+                           text-sky-500 bg-transparent border-none
+                           enabled:hover:bg-sky-100/70 enabled:hover:text-sky-700">
+                <svg style="width:15px;height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+
+            @for (var i = 1; i <= TotalPages; i++)
+            {
+                var pageNumber = i;
+                if (pageNumber == CurrentPage)
+                {
+                    <button class="flex items-center justify-center text-xs font-bold text-white rounded-lg"
+                            style="width:34px;height:34px;background:linear-gradient(135deg,#0ea5e9,#0369a1);border:1px solid rgba(14,165,233,0.50);box-shadow:0 4px 14px rgba(14,165,233,0.35);">
+                        @pageNumber
+                    </button>
+                }
+                else if (pageNumber == 1 || pageNumber == TotalPages || Math.Abs(pageNumber - CurrentPage) <= 1)
+                {
+                    <button @onclick="() => GoToPage(pageNumber)"
+                            class="flex items-center justify-center text-xs font-medium rounded-lg transition-all cursor-pointer
+                                   text-sky-600 bg-transparent border-none
+                                   hover:bg-sky-100/70 hover:text-sky-800"
+                            style="width:34px;height:34px;">
+                        @pageNumber
+                    </button>
+                }
+                else if (pageNumber == 2 && CurrentPage > 3)
+                {
+                    <span class="flex items-center justify-center text-xs text-sky-400/60" style="width:34px;height:34px;">…</span>
+                }
+                else if (pageNumber == TotalPages - 1 && CurrentPage < TotalPages - 2)
+                {
+                    <span class="flex items-center justify-center text-xs text-sky-400/60" style="width:34px;height:34px;">…</span>
+                }
+            }
+
+            <!-- Next -->
+            <button id="pagination-next"
+                    @onclick="NextPage"
+                    disabled="@(!HasNextPage)"
+                    class="p-2 rounded-lg transition-all cursor-pointer
+                           disabled:opacity-30 disabled:cursor-not-allowed
+                           text-sky-500 bg-transparent border-none
+                           enabled:hover:bg-sky-100/70 enabled:hover:text-sky-700">
+                <svg style="width:15px;height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int CurrentPage { get; set; } = 1;
+    [Parameter] public int TotalItems { get; set; } = 0;
+    [Parameter] public int PageSize { get; set; } = 10;
+    [Parameter] public EventCallback<int> CurrentPageChanged { get; set; }
+
+    private int TotalPages => (int)Math.Ceiling((double)TotalItems / PageSize);
+    private bool HasPreviousPage => CurrentPage > 1;
+    private bool HasNextPage => CurrentPage < TotalPages;
+
+    private int StartItemIndex => TotalItems == 0 ? 0 : ((CurrentPage - 1) * PageSize) + 1;
+    private int EndItemIndex => Math.Min(CurrentPage * PageSize, TotalItems);
+
+    protected override Task OnInitializedAsync()
+    {
+        return Task.FromResult(true);
+    }
+
+    private async Task PreviousPage()
+    {
+        if (HasPreviousPage) await GoToPage(CurrentPage - 1);
+    }
+
+    private async Task NextPage()
+    {
+        if (HasNextPage) await GoToPage(CurrentPage + 1);
+    }
+
+    private async Task GoToPage(int page)
+    {
+        if (page != CurrentPage && page >= 1 && page <= TotalPages)
+            await CurrentPageChanged.InvokeAsync(page);
+    }
+}
